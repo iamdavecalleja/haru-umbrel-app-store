@@ -1,0 +1,34 @@
+manifestVersion: 1.1
+id: haru-trek
+category: files
+name: TREK
+version: "5.2.2"
+tagline: Collaborative self-hosted travel planner with AI & MCP
+description: >-
+  TREK is a collaborative self-hosted travel planner for organizing trips, flights, accommodations, itineraries, budgets, packing lists, and offline maps in real time.
+
+
+  Features:
+
+  - Two-way AirTrail flight sync, Immich trip photo galleries, and ICS calendar feeds.
+
+  - Native Pocket ID passkey OIDC SSO, Android/iOS client & offline PWA, and .pkpass Wallet passes.
+
+  - AI booking confirmation parser and built-in Model Context Protocol (/mcp) server.
+developer: Maurice Boe
+website: https://github.com/liketrek/TREK
+dependencies: []
+repo: https://github.com/liketrek/TREK
+support: https://github.com/liketrek/TREK/issues
+port: 3257
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/liketrek/TREK/main/public/icons/icon-512x512.png
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial package of liketrek/TREK v5.2.2 with Pocket ID OIDC, AirTrail sync, and Bifrost AI integration.
