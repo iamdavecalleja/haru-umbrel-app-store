@@ -10,8 +10,6 @@ services:
     image: golift/unpackerr:1.1.0
     user: "1000:1000"
     restart: unless-stopped
-    ports:
-      - "5656:5656"
     env_file:
       - path: ${APP_DATA_DIR}/data/secrets.env
         required: false
