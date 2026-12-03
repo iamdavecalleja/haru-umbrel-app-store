@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: haru-unpackerr
+category: media
+name: Unpackerr
+version: "1.1.0"
+tagline: Automated archive extraction for Sonarr and Radarr torrent downloads
+description: >-
+  Unpackerr monitors Sonarr and Radarr queues and automatically extracts
+  RAR/7z/zip archives for completed torrent downloads, cleaning up extracted
+  files once imported.
+developer: David Newhall II (golift)
+website: https://unpackerr.zip
+dependencies: []
+repo: https://github.com/Unpackerr/unpackerr
+support: https://github.com/Unpackerr/unpackerr/issues
+port: 5656
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/iamdavecalleja/haru-umbrel-app-store/main/haru-unpackerr/images/icon.svg
+permissions:
+  - STORAGE_DOWNLOADS
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial release of Unpackerr 1.1.0 for umbrelOS.

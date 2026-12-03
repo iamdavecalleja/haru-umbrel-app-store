@@ -1,0 +1,77 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-qbittorrent-vpn_vpn_1
+      APP_PORT: 8080
+      PROXY_AUTH_ADD: "false"
+
+  vpn:
+    image: qmcgaw/gluetun:v3.41.3
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - "8094:8080"
+    volumes:
+      - ${APP_DATA_DIR}/data/gluetun:/gluetun
+    env_file:
+      - path: ${APP_DATA_DIR}/data/secrets.env
+        required: false
+    environment:
+      TZ: Australia/Perth
+      VPN_SERVICE_PROVIDER: surfshark
+      VPN_TYPE: wireguard
+      SERVER_COUNTRIES: Singapore
+      HTTPPROXY: "on"
+      HTTPPROXY_LISTENING_ADDRESS: ":8888"
+      FIREWALL_INPUT_PORTS: "8080,8191,8888"
+      FIREWALL_OUTBOUND_SUBNETS: "10.21.0.0/16,172.16.0.0/12,192.168.1.0/24"
+      DOT: "on"
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - qbittorrent-vpn
+          - haru-qbittorrent-vpn_vpn_1
+    healthcheck:
+      test: ["CMD", "/gluetun-entrypoint", "healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  qbittorrent:
+    image: ghcr.io/hotio/qbittorrent:release-5.3.1@sha256:6335aa808adb21bbceb4fe88984420d647274aee02c3fac26e0391c28fe84c4c
+    restart: unless-stopped
+    network_mode: "service:vpn"
+    depends_on:
+      vpn:
+        condition: service_healthy
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      UMASK: "002"
+      TZ: Australia/Perth
+      WEBUI_PORTS: "8080/tcp,8080/udp"
+    volumes:
+      - ${APP_DATA_DIR}/data/qbittorrent:/config
+      - ${UMBREL_ROOT}/data/storage/downloads:/downloads
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767
+    restart: unless-stopped
+    network_mode: "service:vpn"
+    depends_on:
+      vpn:
+        condition: service_healthy
+    environment:
+      LOG_LEVEL: info
+      TZ: Australia/Perth
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true

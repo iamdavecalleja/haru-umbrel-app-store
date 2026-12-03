@@ -1,0 +1,37 @@
+manifestVersion: 1.1
+id: haru-qbittorrent-vpn
+category: networking
+name: qBittorrent VPN
+version: "5.3.1"
+tagline: qBittorrent + FlareSolverr routed exclusively through Gluetun WireGuard VPN
+description: >-
+  qBittorrent 5.3.1 paired with Gluetun (v3.41.3) WireGuard VPN gateway and
+  FlareSolverr (v3.5.2) in a shared network namespace with a strict kill-switch.
+
+
+  Features:
+
+  - Double kill-switch: Gluetun iptables firewall + qBittorrent interface binding (tun0).
+
+  - Built-in Gluetun HTTP proxy (:8888) and FlareSolverr (:8191) sharing the VPN exit IP.
+
+  - Configured for local SSD downloads (/downloads) and Surfshark WireGuard via secrets.env.
+developer: qBittorrent / Gluetun
+website: https://www.qbittorrent.org/
+dependencies: []
+repo: https://github.com/qdm12/gluetun
+support: https://github.com/qdm12/gluetun/issues
+port: 8094
+gallery: []
+path: ""
+defaultUsername: "admin"
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/iamdavecalleja/haru-umbrel-app-store/main/haru-qbittorrent-vpn/images/icon.svg
+torOnly: false
+permissions:
+  - STORAGE_DOWNLOADS
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial release of haru-qbittorrent-vpn bundling qBittorrent 5.3.1, Gluetun v3.41.3,
+  and FlareSolverr v3.5.2 for umbrelOS.

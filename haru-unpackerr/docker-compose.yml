@@ -1,0 +1,45 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-unpackerr_app_1
+      APP_PORT: 5656
+
+  app:
+    image: golift/unpackerr:1.1.0
+    user: "1000:1000"
+    restart: unless-stopped
+    ports:
+      - "5656:5656"
+    env_file:
+      - path: ${APP_DATA_DIR}/data/secrets.env
+        required: false
+    environment:
+      TZ: Australia/Perth
+      UN_WEBSERVER_METRICS: "true"
+      UN_WEBSERVER_LISTEN_ADDR: "0.0.0.0:5656"
+      UN_SONARR_0_URL: "http://sonarr_server_1:8989"
+      UN_SONARR_0_PATHS_0: "/downloads/torrents/complete"
+      UN_SONARR_0_PROTOCOLS: "torrent"
+      UN_SONARR_0_DELETE_DELAY: "1m"
+      UN_SONARR_0_DELETE_ORIG: "false"
+      UN_RADARR_0_URL: "http://radarr_server_1:7878"
+      UN_RADARR_0_PATHS_0: "/downloads/torrents/complete"
+      UN_RADARR_0_PROTOCOLS: "torrent"
+      UN_RADARR_0_DELETE_DELAY: "1m"
+      UN_RADARR_0_DELETE_ORIG: "false"
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${UMBREL_ROOT}/data/storage/downloads:/downloads
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - unpackerr
+          - haru-unpackerr_app_1
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true
