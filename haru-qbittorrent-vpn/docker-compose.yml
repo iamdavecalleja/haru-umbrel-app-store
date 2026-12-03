@@ -5,7 +5,8 @@ services:
     environment:
       APP_HOST: haru-qbittorrent-vpn_vpn_1
       APP_PORT: 8080
-      PROXY_AUTH_ADD: "false"
+      PROXY_AUTH_ADD: "true"
+      PROXY_AUTH_WHITELIST: "/api/*"
 
   vpn:
     image: qmcgaw/gluetun:v3.41.3
