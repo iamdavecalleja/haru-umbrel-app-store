@@ -1,0 +1,84 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-helium-services_nginx_1
+      APP_PORT: 80
+
+  cert-init:
+    image: alpine/openssl:latest
+    restart: "no"
+    network_mode: none
+    volumes:
+      - ${APP_DATA_DIR}/certs:/certs
+      - ${APP_DATA_DIR}/acme-tmp:/acme-tmp
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        if [ ! -f /certs/fullchain.pem ] || [ ! -f /certs/private.key ]; then
+          openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \
+            -keyout /certs/private.key \
+            -out /certs/fullchain.pem \
+            -subj "/CN=${SERVICES_HOSTNAME:-helium.calleja.app}"
+        fi
+        chmod 644 /certs/private.key /certs/fullchain.pem
+
+  ubo_proxy:
+    image: ghcr.io/imputnet/helium-services/ubo:latest
+    read_only: true
+    restart: unless-stopped
+    environment:
+      - UBO_PROXY_BASE_URL=${UBO_PROXY_BASE_URL:-https://helium.calleja.app/ubo/}
+      - UBO_USE_ORIGINAL_UBLOCK_ASSETS=${UBO_USE_ORIGINAL_UBLOCK_ASSETS:-0}
+      - UBO_ASSETS_JSON_URL=${UBO_ASSETS_JSON_URL:-}
+      - UBO_ASSETS_JSON_SHA256=${UBO_ASSETS_JSON_SHA256:-}
+
+  ext_proxy:
+    image: ghcr.io/imputnet/helium-services/extension-proxy:latest
+    read_only: true
+    restart: unless-stopped
+    environment:
+      - HMAC_SECRET=${HMAC_SECRET:-${APP_SEED}}
+      - PROXY_BASE_URL=${PROXY_BASE_URL:-https://helium.calleja.app/ext/}
+    networks:
+      default:
+        aliases:
+          - ext_proxy
+          - ext_proxy_backup
+
+  nginx:
+    image: ghcr.io/imputnet/helium-services/nginx:latest
+    init: true
+    read_only: true
+    restart: unless-stopped
+    depends_on:
+      cert-init:
+        condition: service_completed_successfully
+      ubo_proxy:
+        condition: service_started
+      ext_proxy:
+        condition: service_started
+    environment:
+      - SERVICES_HOSTNAME=${SERVICES_HOSTNAME:-helium.calleja.app}
+    volumes:
+      - ${APP_DATA_DIR}/acme-tmp:/var/tmp/acme.sh:ro
+      - ${APP_DATA_DIR}/certs:/certs:ro
+    tmpfs:
+      - /tmp:size=512m
+    shm_size: 512mb
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - helium-services
+          - haru-helium-services_nginx_1
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true
