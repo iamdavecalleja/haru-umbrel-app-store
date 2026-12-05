@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-bifrost
 category: ai
 name: Bifrost
-version: "2.4.0"
+version: "2.8.0"
 tagline: Lightweight Go AI Gateway & LLM fallback router
 description: >-
   Bifrost is an ultra-fast, lightweight AI gateway written in Go that provides a unified OpenAI-compatible endpoint, intelligent load balancing, and automated fallback routing across Gemini, local Ollama models, Vercel AI Gateway, and cloud model providers.
@@ -31,4 +31,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial release of Bifrost v2.4.0 AI Gateway on umbrelOS.
+  Upgrade Bifrost to v2.8.0 (adds MCP OAuth 2.1 client_credentials support).
