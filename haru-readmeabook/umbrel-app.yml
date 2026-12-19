@@ -1,0 +1,40 @@
+manifestVersion: 1.1
+id: haru-readmeabook
+category: media
+name: ReadMeABook
+version: "1.4.0"
+tagline: Overseerr + *arr automation for audiobooks and EPUBs
+description: >-
+  ReadMeABook is an all-in-one request and downloading engine for audiobooks
+  and EPUBs connecting Prowlarr, SABnzbd, qBittorrent, Plex/Audiobookshelf,
+  and BookOrbit/Grimmory ingest.
+
+
+  Features:
+
+  - Unified Audible-backed search, request approval workflows, and BookDate AI recommendations.
+
+  - Connects natively to Prowlarr + SABnzbd and writes to Umbrel's /External/Media/data share (/downloads).
+
+  - Multi-file M4B chapter merging, EPUB requests, and native Pocket ID OIDC SSO.
+developer: kikootwo
+website: https://github.com/kikootwo/ReadMeABook
+dependencies: []
+repo: https://github.com/kikootwo/ReadMeABook
+support: https://github.com/kikootwo/ReadMeABook/issues
+port: 3030
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/kikootwo/ReadMeABook/main/screenshots/RMAB_hero.png
+permissions:
+  - STORAGE_DOWNLOADS
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial package of kikootwo/ReadMeABook v1.4.0 with Umbrel native
+  Downloads/Media folder access (/downloads), bundled Postgres/Redis, and
+  Pocket ID OIDC compatibility.

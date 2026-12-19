@@ -1,0 +1,39 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-readmeabook_server_1
+      APP_PORT: 3030
+
+  server:
+    image: ghcr.io/kikootwo/readmeabook:latest
+    restart: unless-stopped
+    stop_grace_period: 90s
+    ports:
+      - "3030:3030"
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/app/config
+      - ${APP_DATA_DIR}/data/cache:/app/cache
+      - ${APP_DATA_DIR}/data/pgdata:/var/lib/postgresql/data
+      - ${APP_DATA_DIR}/data/redis:/var/lib/redis
+      - ${UMBREL_ROOT}/data/storage/downloads:/downloads
+    env_file:
+      - path: ${APP_DATA_DIR}/data/secrets.env
+        required: false
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      UMASK: "002"
+      TZ: ${TZ:-Australia/Perth}
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - readmeabook
+          - haru-readmeabook_server_1
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true
