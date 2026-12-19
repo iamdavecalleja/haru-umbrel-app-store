@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: haru-bookorbit
+category: files
+name: BookOrbit
+version: "3.13.0"
+tagline: Modern self-hosted ebook, audiobook, and comic library with OIDC
+description: >-
+  BookOrbit is a modern self-hosted digital library for ebooks, audiobooks, PDFs,
+  and comics with reading progress sync, KOReader integration, metadata fetching,
+  and native OpenID Connect (Pocket ID) SSO.
+
+
+  Features:
+
+  - Unified library browser backed by Umbrel's native Downloads/Media share (/downloads/media/books).
+
+  - Automated Book Dock import watcher (/downloads/media/bookdrop).
+
+  - Native Pocket ID / OIDC authentication configured in Settings -> Authentication.
+developer: BookOrbit
+website: https://bookorbit.app
+dependencies: []
+repo: https://github.com/bookorbit/bookorbit
+support: https://github.com/bookorbit/bookorbit/issues
+port: 3259
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/bookorbit/bookorbit/main/client/public/pwa-512x512.png
+permissions:
+  - STORAGE_DOWNLOADS
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial package of bookorbit/bookorbit v3.13.0 with pgvector PostgreSQL 18,
+  Umbrel native Downloads/Media folder access, and Pocket ID OIDC compatibility.
