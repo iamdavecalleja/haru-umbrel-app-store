@@ -1,0 +1,36 @@
+manifestVersion: 1.1
+id: haru-kapowarr
+category: media
+name: Kapowarr
+version: "1.3.2"
+tagline: Build and manage a comic book library (Sonarr/Radarr for comics)
+description: >-
+  Kapowarr is a software to build and manage a comic book library, fitting
+  in the *arr suite of software.
+
+  Features:
+  - Search and monitor comic volumes via ComicVine.
+  - Supports direct downloads, Usenet (SABnzbd), and torrents (qBittorrent).
+  - Writes directly to Umbrel's shared /External/Media/data mount (/downloads/media/comics)
+    so BookOrbit and Grimmory can read your comics immediately.
+developer: Casvt
+website: https://casvt.github.io/Kapowarr/
+dependencies: []
+repo: https://github.com/Casvt/Kapowarr
+support: https://github.com/Casvt/Kapowarr/issues
+port: 3260
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/kapowarr.svg
+permissions:
+  - STORAGE_DOWNLOADS
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial package of Casvt/Kapowarr V1.3.2 with Umbrel native
+  STORAGE_DOWNLOADS folder access (/downloads) and umbrel_main_network
+  connectivity to SABnzbd, qBittorrent (VPN), and Prowlarr.

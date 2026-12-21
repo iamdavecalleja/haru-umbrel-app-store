@@ -1,0 +1,30 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-kapowarr_app_1
+      APP_PORT: 5656
+
+  app:
+    image: mrcas/kapowarr:V1.3.2
+    restart: unless-stopped
+    ports:
+      - "3260:5656"
+    environment:
+      TZ: Australia/Perth
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/app/db
+      - ${APP_DATA_DIR}/data/temp_downloads:/app/temp_downloads
+      - ${UMBREL_ROOT}/data/storage/downloads:/downloads
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - kapowarr
+          - haru-kapowarr_app_1
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true
