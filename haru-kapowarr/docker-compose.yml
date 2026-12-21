@@ -7,7 +7,7 @@ services:
       APP_PORT: 5656
 
   app:
-    image: mrcas/kapowarr:V1.3.2
+    image: mrcas/kapowarr:v1.3.2
     restart: unless-stopped
     ports:
       - "3260:5656"
