@@ -1,0 +1,41 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-bifrost_server_1
+      APP_PORT: 8080
+
+  server:
+    image: maximhq/bifrost:v2.8.0@sha256:0aabbad1f76822d03071470fc1fdd05957392f5568080b74410f5a852123afc5
+    user: "0:0"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    env_file:
+      - path: ${APP_DATA_DIR}/data/secrets.env
+        required: false
+    environment:
+      - APP_PORT=8080
+      - APP_HOST=0.0.0.0
+      - APP_DIR=/app/data
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - TZ=${TZ:-UTC}
+      - BIFROST_ADMIN_USERNAME=${BIFROST_ADMIN_USERNAME:-dave}
+      - BIFROST_VK_ADMIN=${BIFROST_VK_ADMIN:-}
+      - BIFROST_VK_HA=${BIFROST_VK_HA:-}
+      - BIFROST_VK_RAKAZO=${BIFROST_VK_RAKAZO:-}
+      - GITHUB_MCP_PAT=${GITHUB_MCP_PAT:-}
+    networks:
+      umbrel_main_network:
+        aliases:
+          - bifrost
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true
