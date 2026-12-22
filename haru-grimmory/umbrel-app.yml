@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-grimmory
 category: files
 name: Grimmory
-version: "3.6.0"
+version: "3.7.0"
 tagline: Self-hosted ebook, comic, and audiobook library (BookLore successor)
 description: >-
   Grimmory is a fast, self-hosted digital library for organizing and reading
