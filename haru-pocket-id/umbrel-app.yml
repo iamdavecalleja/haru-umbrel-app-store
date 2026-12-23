@@ -25,7 +25,7 @@ gallery: []
 path: ""
 defaultUsername: ""
 defaultPassword: ""
-icon: https://raw.githubusercontent.com/pocket-id/pocket-id/main/frontend/static/img/logo.png
+icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/pocket-id.png
 storage:
   dataRoot: data
 submitter: Dave Calleja

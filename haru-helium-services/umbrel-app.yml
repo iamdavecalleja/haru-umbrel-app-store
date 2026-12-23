@@ -25,7 +25,7 @@ gallery: []
 path: ""
 defaultUsername: ""
 defaultPassword: ""
-icon: https://raw.githubusercontent.com/imputnet/helium/main/resources/helium/branding/app_icon/raw.png
+icon: https://raw.githubusercontent.com/imputnet/helium/main/resources/branding/app_icon/raw.png
 storage:
   dataRoot: data
 submitter: Dave Calleja
