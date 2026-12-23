@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-pocket-id
 category: security
 name: Pocket ID
-version: "2.19.2"
+version: "3.3.0"
 tagline: Simple, passkey-first OIDC identity provider
 description: >-
   Pocket ID is a lightweight, passkey-first OpenID Connect (OIDC) provider that lets users authenticate to self-hosted applications with WebAuthn passkeys instead of passwords.

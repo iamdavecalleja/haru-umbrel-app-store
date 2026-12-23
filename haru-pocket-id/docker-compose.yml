@@ -7,13 +7,15 @@ services:
       APP_PORT: 1411
 
   server:
-    image: ghcr.io/pocket-id/pocket-id:v2.19.2
+    image: ghcr.io/pocket-id/pocket-id:v3.3.0
+    user: "1000:1000"
     restart: unless-stopped
     stop_grace_period: 1m
     ports:
       - "1411:1411"
     volumes:
       - ${APP_DATA_DIR}/data:/app/data
+      - ${APP_DATA_DIR}/cache:/app/cache
     env_file:
       - path: ${APP_DATA_DIR}/data/secrets.env
         required: false
