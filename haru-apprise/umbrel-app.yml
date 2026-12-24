@@ -1,0 +1,36 @@
+manifestVersion: 1.1
+id: haru-apprise
+category: media
+name: Apprise
+version: "2.4.0"
+tagline: Centralized notification router for your media stack
+description: >-
+  Apprise API provides a self-hosted webhook hub that routes alerts from Sonarr,
+  Radarr, Prowlarr, Seerr, Cleanuparr, and Checkrr to Discord, ntfy, Pushover,
+  Telegram, and 80+ other services using tag-based routing.
+
+
+  Features:
+
+  - Tag-based routing (e.g., critical alerts vs. quiet activity logs).
+
+  - Web UI for managing notification URLs and sending test alerts.
+
+  - 100% self-hosted with zero cloud dependencies or subscriptions.
+developer: Chris Caron
+website: https://github.com/caronc/apprise-api
+dependencies: []
+repo: https://github.com/caronc/apprise-api
+support: https://github.com/caronc/apprise-api/issues
+port: 8008
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/iamdavecalleja/haru-umbrel-app-store/main/haru-apprise/images/icon.svg
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial release of Apprise API 2.4.0 for umbrelOS.

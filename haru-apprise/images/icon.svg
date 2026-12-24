@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Apprise">
+  <rect width="256" height="256" rx="56" fill="#0f172a"/>
+  <path d="M128 52c-29.8 0-54 24.2-54 54v34l-18 24h144l-18-24v-34c0-29.8-24.2-54-54-54z" fill="#38bdf8"/>
+  <circle cx="128" cy="186" r="18" fill="#e0f2fe"/>
+</svg>

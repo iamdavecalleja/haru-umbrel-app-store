@@ -1,0 +1,31 @@
+manifestVersion: 1.1
+id: haru-checkrr
+category: media
+name: Checkrr
+version: "3.6.1"
+tagline: Automated media file integrity checker for Sonarr and Radarr
+description: >-
+  Checkrr scans your media library using ffprobe, mimetypes, and magic numbers
+  to detect corrupt or zero-byte video files, caches healthy file hashes in a
+  local database, and optionally triggers replacements via Sonarr and Radarr.
+
+
+  Mount your media directory read-only at /media via Umbrel customMounts after
+  installation.
+developer: aetaric
+website: https://github.com/aetaric/checkrr
+dependencies: []
+repo: https://github.com/aetaric/checkrr
+support: https://github.com/aetaric/checkrr/issues
+port: 8585
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/iamdavecalleja/haru-umbrel-app-store/main/haru-checkrr/images/icon.svg
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial release of Checkrr 3.6.1 for umbrelOS.

@@ -1,0 +1,29 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-cleanuparr_app_1
+      APP_PORT: 11011
+
+  app:
+    image: ghcr.io/cleanuparr/cleanuparr:2.11.5
+    restart: unless-stopped
+    environment:
+      PORT: "11011"
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Australia/Perth
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - cleanuparr
+          - haru-cleanuparr_app_1
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true

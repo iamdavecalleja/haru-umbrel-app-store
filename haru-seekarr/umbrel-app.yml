@@ -1,0 +1,27 @@
+manifestVersion: 1.1
+id: haru-seekarr
+category: media
+name: Seekarr
+version: "0.3.0"
+tagline: Headless scheduled missing and upgrade searcher for Sonarr and Radarr
+description: >-
+  Seekarr is a lightweight, headless YAML-configured daemon that periodically
+  triggers throttled searches in Sonarr and Radarr for missing or cutoff-unmet
+  items. No web UI and no exposed ports.
+developer: Scott Robertson
+website: https://github.com/scottrobertson/seekarr
+dependencies: []
+repo: https://github.com/scottrobertson/seekarr
+support: https://github.com/scottrobertson/seekarr/issues
+port: 8018
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/iamdavecalleja/haru-umbrel-app-store/main/haru-seekarr/images/icon.svg
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial release of Seekarr 0.3.0 headless daemon for umbrelOS.

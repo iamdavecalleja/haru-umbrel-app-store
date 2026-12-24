@@ -1,0 +1,28 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-apprise_app_1
+      APP_PORT: 8000
+
+  app:
+    image: caronc/apprise:2.4.0
+    restart: unless-stopped
+    environment:
+      TZ: Australia/Perth
+      APPRISE_STATEFUL_MODE: simple
+      APPRISE_WORKER_COUNT: "1"
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - apprise
+          - haru-apprise_app_1
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true

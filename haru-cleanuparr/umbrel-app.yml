@@ -1,0 +1,38 @@
+manifestVersion: 1.1
+id: haru-cleanuparr
+category: media
+name: Cleanuparr
+version: "2.11.5"
+tagline: Automated queue cleaner and malware blocker for Sonarr and Radarr
+description: >-
+  Cleanuparr monitors Sonarr, Radarr, qBittorrent, and SABnzbd to automatically
+  remove stalled, failed, sample, or malicious downloads, blocklist bad releases,
+  and trigger fresh replacement searches.
+
+
+  Features:
+
+  - Strike-based queue cleaner for stalled and failed imports.
+
+  - Community-maintained malware and unwanted extension blocker.
+
+  - Seeding ratio and time-limit cleanup for completed torrents.
+
+  - Built-in web UI with Apprise/Discord notification support.
+developer: Cleanuparr
+website: https://github.com/Cleanuparr/Cleanuparr
+dependencies: []
+repo: https://github.com/Cleanuparr/Cleanuparr
+support: https://github.com/Cleanuparr/Cleanuparr/issues
+port: 11011
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/iamdavecalleja/haru-umbrel-app-store/main/haru-cleanuparr/images/icon.svg
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial release of Cleanuparr 2.11.5 for umbrelOS.
