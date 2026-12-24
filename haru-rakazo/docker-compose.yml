@@ -88,7 +88,7 @@ services:
     restart: "no"
 
   data-init:
-    image: busybox:1@sha256:fd7dc98638c8e305f4dc34e979f1c0fdfdcaeb0fbf8fcff77ae834b6da3d7e6e
+    image: busybox:1@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     command: ["sh", "-c", "chown -R 1000:1000 /data /webassets 2>/dev/null || true"]
     network_mode: none
     restart: "no"
