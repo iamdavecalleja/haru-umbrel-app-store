@@ -2,7 +2,7 @@ version: "3.7"
 
 services:
   app:
-    image: ghcr.io/scottrobertson/seekarr:latest
+    image: ghcr.io/scottrobertson/seekarr:latest@sha256:26ff735ba119429ba299b311d9ed9d3976bd6e39dc81629415707fe69f9521d6
     restart: unless-stopped
     environment:
       TZ: Australia/Perth

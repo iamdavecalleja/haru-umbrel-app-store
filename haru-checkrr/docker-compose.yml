@@ -7,7 +7,7 @@ services:
       APP_PORT: 8585
 
   app:
-    image: aetaric/checkrr:3.6.1
+    image: aetaric/checkrr:3.6.1@sha256:c817e081e9397c240e5b13b09363fe26c9f94248489d3b4f0279e67495b1f12e
     restart: unless-stopped
     environment:
       TZ: Australia/Perth

@@ -7,7 +7,7 @@ services:
       APP_PORT: 3030
 
   server:
-    image: ghcr.io/kikootwo/readmeabook:latest
+    image: ghcr.io/kikootwo/readmeabook:latest@sha256:0a25c054677cd3c72961ccec4aa3b030387ebea99c32b439ca9739c2780f5409
     restart: unless-stopped
     stop_grace_period: 90s
     ports:
