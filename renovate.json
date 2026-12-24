@@ -1,0 +1,75 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "docker:pinDigests"
+  ],
+  "timezone": "Australia/Perth",
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Upstream App Updates Dashboard",
+  "labels": [
+    "renovate",
+    "app-update"
+  ],
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 5,
+  "docker-compose": {
+    "managerFilePatterns": [
+      "/^haru-[^/]+/docker-compose\\.yml$/"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Prevent automatic major version bumps on databases",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "postgres",
+        "pgvector/pgvector",
+        "mariadb",
+        "lscr.io/linuxserver/mariadb",
+        "mysql",
+        "redis"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Label major updates for explicit review (possible breaking changes / migrations)",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "major",
+        "manual-review"
+      ]
+    },
+    {
+      "description": "Label digest-only updates clearly (bump version suffix -N in umbrel-app.yml so Umbrel detects the update)",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest"
+      ],
+      "addLabels": [
+        "digest-update"
+      ]
+    },
+    {
+      "description": "Never auto-merge; maintainer bumps umbrel-app.yml version: before merging so Umbrel surfaces updates",
+      "matchDatasources": [
+        "docker"
+      ],
+      "automerge": false
+    }
+  ]
+}
