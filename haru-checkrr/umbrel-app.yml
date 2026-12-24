@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-checkrr
 category: media
 name: Checkrr
-version: "3.6.1"
+version: "3.6.1-1"
 tagline: Automated media file integrity checker for Sonarr and Radarr
 description: >-
   Checkrr scans your media library using ffprobe, mimetypes, and magic numbers

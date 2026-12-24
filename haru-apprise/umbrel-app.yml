@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-apprise
 category: media
 name: Apprise
-version: "2.4.0"
+version: "2.4.0-1"
 tagline: Centralized notification router for your media stack
 description: >-
   Apprise API provides a self-hosted webhook hub that routes alerts from Sonarr,

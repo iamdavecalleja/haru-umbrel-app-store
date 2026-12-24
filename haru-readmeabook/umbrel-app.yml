@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-readmeabook
 category: media
 name: ReadMeABook
-version: "1.4.0"
+version: "1.4.0-1"
 tagline: Overseerr + *arr automation for audiobooks and EPUBs
 description: >-
   ReadMeABook is an all-in-one request and downloading engine for audiobooks

@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-kapowarr
 category: media
 name: Kapowarr
-version: "1.3.2"
+version: "1.3.2-1"
 tagline: Build and manage a comic book library (Sonarr/Radarr for comics)
 description: >-
   Kapowarr is a software to build and manage a comic book library, fitting

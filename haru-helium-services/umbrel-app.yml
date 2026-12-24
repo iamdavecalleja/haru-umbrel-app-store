@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-helium-services
 category: networking
 name: Helium Services
-version: "1.0.0"
+version: "1.0.0-1"
 tagline: Privacy-first self-hosted cloud services for the Helium Browser
 description: >-
   Self-hosted backend services for the Helium Browser (helium://settings/privacy/services), replacing services.helium.imput.net.

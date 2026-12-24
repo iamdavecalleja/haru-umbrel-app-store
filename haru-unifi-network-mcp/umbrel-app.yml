@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-unifi-network-mcp
 category: developer
 name: UniFi Network MCP
-version: "1.0.0"
+version: "1.0.0-1"
 tagline: Model Context Protocol (MCP) server for UniFi Network controllers
 description: >-
   UniFi Network MCP provides Model Context Protocol (MCP) tools for inspecting, monitoring, and configuring UniFi Network controllers and gateways, including port forwards, client devices, firewall policies, and network topology.

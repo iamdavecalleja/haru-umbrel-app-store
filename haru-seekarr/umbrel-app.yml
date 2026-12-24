@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-seekarr
 category: media
 name: Seekarr
-version: "0.3.0"
+version: "0.3.0-1"
 tagline: Headless scheduled missing and upgrade searcher for Sonarr and Radarr
 description: >-
   Seekarr is a lightweight, headless YAML-configured daemon that periodically

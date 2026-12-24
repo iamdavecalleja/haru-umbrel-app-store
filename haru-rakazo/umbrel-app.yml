@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-rakazo
 category: ai
 name: Rakazo
-version: "0.1.0-edge"
+version: "0.1.0-edge-1"
 tagline: AI teammates you actually own
 description: >-
   Rakazo gives you autonomous AI teammates that run entirely on your private infrastructure. Teammates can browse the web, write code, run commands in isolated sandboxes, coordinate over messaging channels, and remember context across sessions.
