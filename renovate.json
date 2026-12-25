@@ -14,6 +14,7 @@
   "minimumReleaseAge": "3 days",
   "prConcurrentLimit": 10,
   "prHourlyLimit": 5,
+  "platformAutomerge": true,
   "docker-compose": {
     "managerFilePatterns": [
       "/^haru-[^/]+/docker-compose\\.yml$/"
@@ -39,20 +40,64 @@
       "enabled": false
     },
     {
-      "description": "Label major updates for explicit review (possible breaking changes / migrations)",
+      "description": "Auto-merge patch and digest updates after CI passes and minimumReleaseAge elapses",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "digest",
+        "pinDigest"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Auto-merge minor updates for stateless/low-risk companion apps",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchFileNames": [
+        "haru-apprise/**",
+        "haru-checkrr/**",
+        "haru-recyclarr/**",
+        "haru-seekarr/**",
+        "haru-unpackerr/**"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Auto-merge GitHub Actions workflow patch/minor updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Label major updates for explicit manual review (possible breaking changes / migrations)",
       "matchDatasources": [
         "docker"
       ],
       "matchUpdateTypes": [
         "major"
       ],
+      "automerge": false,
       "addLabels": [
         "major",
         "manual-review"
       ]
     },
     {
-      "description": "Label digest-only updates clearly (bump version suffix -N in umbrel-app.yml so Umbrel detects the update)",
+      "description": "Label digest-only updates clearly",
       "matchDatasources": [
         "docker"
       ],
@@ -63,13 +108,6 @@
       "addLabels": [
         "digest-update"
       ]
-    },
-    {
-      "description": "Never auto-merge; maintainer bumps umbrel-app.yml version: before merging so Umbrel surfaces updates",
-      "matchDatasources": [
-        "docker"
-      ],
-      "automerge": false
     }
   ]
 }
