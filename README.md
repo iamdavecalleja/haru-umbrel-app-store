@@ -44,17 +44,14 @@ To install apps from this community store on your Umbrel server:
 All apps in this store are monitored for upstream container updates using the **Renovate GitHub App** ([`renovate.json`](./renovate.json)) plus a validation workflow ([`.github/workflows/validate.yml`](./.github/workflows/validate.yml)).
 
 ### How it works
-- Renovate automatically scans **every** `haru-*/docker-compose.yml` for new image tags and `@sha256` digests (`minimumReleaseAge: 3 days`, Dependency Dashboard enabled).
-- Database **major** upgrades (`postgres`, `pgvector/pgvector`, `mariadb`, `mysql`, `redis`) are blocked from automatic PRs to prevent accidental breaking migrations.
-- **Important Umbrel rule**: Umbrel only offers an update to users when `version:` in `haru-<app>/umbrel-app.yml` **changes**. On every Renovate PR that updates `docker-compose.yml`, bump `version:` in that app's `umbrel-app.yml` before merging:
-  - For a new upstream version tag (e.g., `2.4.0` → `2.4.1`), set `version: "2.4.1"`.
-  - For a digest-only or packaging change (e.g., `:latest` or config tweak), increment a suffix (e.g., `"0.3.0"` → `"0.3.0-1"`).
-- The `Validate App Store` GitHub Action checks:
-  - Required keys in every `haru-*/umbrel-app.yml`.
-  - Directory name matches `id:`.
-  - Zero duplicate `port:` values across the entire store.
-  - Valid YAML and non-empty `services:` in every `haru-*/docker-compose.yml`.
-  - Any PR that modifies `haru-<app>/docker-compose.yml` also bumps `version:` in `haru-<app>/umbrel-app.yml`.
+- Renovate automatically scans **every** `haru-*/docker-compose.yml` for new image tags and `@sha256` digests (`minimumReleaseAge: 3 days`, `platformAutomerge: true`, Dependency Dashboard enabled).
+- **Auto-bump & release notes**: On every `renovate/**` PR, [`.github/workflows/renovate-autobump.yml`](./.github/workflows/renovate-autobump.yml) automatically:
+  - Bumps `version:` in `haru-<app>/umbrel-app.yml` (exact version for new version tags, or increments `-N` suffix for digest/sidecar updates).
+  - Updates `releaseNotes:` with the new version and a direct link to the upstream `<repo>/releases` page so Umbrel users see it in the Update modal.
+  - Validates the manifest and commits the bump onto the PR branch.
+- **Auto-merge policy**: All trusted upstream app updates (`patch`, `minor`, `major`, `digest`, `pinDigest`) and GitHub Actions updates auto-merge once `minimumReleaseAge` (3 days) and CI pass.
+- **Database safety**: Database **major** upgrades (`postgres`, `pgvector/pgvector`, `mariadb`, `mysql`, `redis`) are blocked from automatic PRs to prevent accidental breaking migrations.
+- **Validation**: The `Validate App Store` GitHub Action checks required keys in every `haru-*/umbrel-app.yml`, matching `id:` / folder name, zero duplicate `port:` values, valid Compose YAML, and that any PR modifying `docker-compose.yml` also bumps `version:`.
 
 ### Checklist for Adding a New App
 Future apps are **automatically picked up by Renovate and CI** with no changes to `renovate.json` or `.github/workflows/validate.yml` as long as you follow these conventions:
