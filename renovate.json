@@ -22,7 +22,7 @@
   },
   "packageRules": [
     {
-      "description": "Prevent automatic major version bumps on databases",
+      "description": "Prevent automatic major version bumps on databases (data-dir migrations require explicit handling)",
       "matchDatasources": [
         "docker"
       ],
@@ -40,12 +40,14 @@
       "enabled": false
     },
     {
-      "description": "Auto-merge patch and digest updates after CI passes and minimumReleaseAge elapses",
+      "description": "Auto-merge all trusted upstream app updates (patch, minor, major, digest) after CI passes and minimumReleaseAge elapses so updates + release notes flow into Umbrel",
       "matchDatasources": [
         "docker"
       ],
       "matchUpdateTypes": [
         "patch",
+        "minor",
+        "major",
         "digest",
         "pinDigest"
       ],
@@ -53,47 +55,28 @@
       "automergeType": "pr"
     },
     {
-      "description": "Auto-merge minor updates for stateless/low-risk companion apps",
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchFileNames": [
-        "haru-apprise/**",
-        "haru-checkrr/**",
-        "haru-recyclarr/**",
-        "haru-seekarr/**",
-        "haru-unpackerr/**"
-      ],
-      "matchUpdateTypes": [
-        "minor"
-      ],
-      "automerge": true,
-      "automergeType": "pr"
-    },
-    {
-      "description": "Auto-merge GitHub Actions workflow patch/minor updates",
+      "description": "Auto-merge GitHub Actions workflow updates",
       "matchManagers": [
         "github-actions"
       ],
       "matchUpdateTypes": [
         "patch",
-        "minor"
+        "minor",
+        "major"
       ],
       "automerge": true,
       "automergeType": "pr"
     },
     {
-      "description": "Label major updates for explicit manual review (possible breaking changes / migrations)",
+      "description": "Label major and digest updates for visibility",
       "matchDatasources": [
         "docker"
       ],
       "matchUpdateTypes": [
         "major"
       ],
-      "automerge": false,
       "addLabels": [
-        "major",
-        "manual-review"
+        "major"
       ]
     },
     {

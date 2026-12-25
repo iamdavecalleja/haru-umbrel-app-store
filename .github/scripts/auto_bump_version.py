@@ -118,6 +118,16 @@ def main() -> int:
             new_ver = bump_suffix(old_ver)
 
         new_txt = txt[: vm.start()] + f'version: "{new_ver}"' + txt[vm.end() :]
+        # Keep releaseNotes fresh so Umbrel users see a clear update summary & upstream releases link
+        parsed = yaml.safe_load(new_txt) or {}
+        repo_url = (parsed.get("repo") or "").rstrip("/")
+        if repo_url:
+            note_text = f"Updated to {new_ver}. See upstream release notes at {repo_url}/releases."
+        else:
+            note_text = f"Updated to {new_ver}."
+        rnm = re.search(r"^releaseNotes:.*(?:\n[ \t]+.*)*", new_txt, flags=re.M)
+        if rnm:
+            new_txt = new_txt[: rnm.start()] + f"releaseNotes: >-\n  {note_text}" + new_txt[rnm.end() :]
         with open(manifest_path, "w", encoding="utf-8") as f:
             f.write(new_txt)
 
