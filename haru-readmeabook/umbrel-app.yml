@@ -35,6 +35,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial package of kikootwo/ReadMeABook v1.4.0 with Umbrel native
-  Downloads/Media folder access (/downloads), bundled Postgres/Redis, and
-  Pocket ID OIDC compatibility.
+  Pinned container image digest(s) (1.4.0-1). See upstream release notes at https://github.com/kikootwo/ReadMeABook/releases.

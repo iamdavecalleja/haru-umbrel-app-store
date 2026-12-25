@@ -31,4 +31,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial release of UniFi Network MCP server for umbrelOS.
+  Pinned container image digest(s) (1.0.0-1). See upstream release notes at https://github.com/sirkirby/unifi-network-mcp/releases.

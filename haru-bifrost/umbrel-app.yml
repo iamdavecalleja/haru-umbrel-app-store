@@ -31,4 +31,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Upgrade Bifrost to v2.8.0 (adds MCP OAuth 2.1 client_credentials support).
+  Pinned container image digest(s) (2.9.2-2). See upstream release notes at https://github.com/maximhq/bifrost/releases.

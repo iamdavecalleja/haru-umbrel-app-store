@@ -24,4 +24,4 @@ permissions:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial release of Unpackerr 1.1.0 for umbrelOS.
+  Pinned container image digest(s) (1.1.1-2). See upstream release notes at https://github.com/Unpackerr/unpackerr/releases.

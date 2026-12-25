@@ -28,4 +28,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial release of Checkrr 3.6.1 for umbrelOS.
+  Pinned container image digest(s) (3.6.1-1). See upstream release notes at https://github.com/aetaric/checkrr/releases.

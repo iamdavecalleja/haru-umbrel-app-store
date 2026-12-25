@@ -33,5 +33,4 @@ permissions:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial release of haru-qbittorrent-vpn bundling qBittorrent 5.3.1, Gluetun v3.41.3,
-  and FlareSolverr v3.5.2 for umbrelOS.
+  Pinned container image digest(s) (5.3.1-3). See upstream release notes at https://github.com/qdm12/gluetun/releases.

@@ -35,5 +35,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial package of bookorbit/bookorbit v3.13.0 with pgvector PostgreSQL 18,
-  Umbrel native Downloads/Media folder access, and Pocket ID OIDC compatibility.
+  Pinned container image digest(s) (3.13.0-1). See upstream release notes at https://github.com/bookorbit/bookorbit/releases.

@@ -33,4 +33,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial release of Apprise API 2.4.0 for umbrelOS.
+  Pinned container image digest(s) (2.4.0-1). See upstream release notes at https://github.com/caronc/apprise-api/releases.

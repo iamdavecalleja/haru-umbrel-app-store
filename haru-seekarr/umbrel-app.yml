@@ -24,4 +24,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial release of Seekarr 0.3.0 headless daemon for umbrelOS.
+  Pinned container image digest(s) (0.3.0-1). See upstream release notes at https://github.com/scottrobertson/seekarr/releases.

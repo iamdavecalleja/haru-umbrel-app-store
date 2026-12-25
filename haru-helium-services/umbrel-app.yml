@@ -31,4 +31,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial package of imputnet/helium-services for umbrelOS with Cloudflare Tunnel origin TLS support.
+  Pinned container image digest(s) (1.0.0-1). See upstream release notes at https://github.com/imputnet/helium-services/releases.
