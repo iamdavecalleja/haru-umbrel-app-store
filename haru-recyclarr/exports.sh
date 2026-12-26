@@ -22,8 +22,10 @@ if [ -z "${APP_RECYCLARR_API_KEY:-}" ]; then
   else
     APP_RECYCLARR_API_KEY="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
   fi
-  umask 077
-  printf 'APP_RECYCLARR_API_KEY=%s\n' "${APP_RECYCLARR_API_KEY}" >> "${SECRETS_FILE}"
+  (
+    umask 077
+    printf 'APP_RECYCLARR_API_KEY=%s\n' "${APP_RECYCLARR_API_KEY}" >> "${SECRETS_FILE}"
+  )
   chmod 600 "${SECRETS_FILE}" 2>/dev/null || true
 fi
 
@@ -40,3 +42,6 @@ schedule:
   cron: "0 3 * * *"
 EOF
 fi
+
+chmod 644 "${SETTINGS_FILE}" 2>/dev/null || true
+chown -R 1000:1000 "${CONFIG_DIR}" 2>/dev/null || true
