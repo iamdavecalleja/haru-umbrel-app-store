@@ -1,0 +1,55 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-opentodo_server_1
+      APP_PORT: 8080
+
+  server:
+    image: ghcr.io/opentodoapp/opentodo:1.29.0@sha256:9babf04661cee6382b7836eff9ade470ca57e3852a4d17c028e450698d776420
+    restart: unless-stopped
+    mem_limit: 128m
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "3261:8080"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    env_file:
+      - path: ${APP_DATA_DIR}/data/secrets.env
+        required: false
+    environment:
+      OPENTODO_BASE_URL: ${OPENTODO_BASE_URL:-https://todo.calleja.app}
+      OPENTODO_ALLOW_SIGNUP: ${OPENTODO_ALLOW_SIGNUP:-false}
+      OPENTODO_CALDAV: ${OPENTODO_CALDAV:-true}
+      OPENTODO_CALENDAR_FEEDS: ${OPENTODO_CALENDAR_FEEDS:-true}
+      OPENTODO_TRUSTED_PROXIES: ${OPENTODO_TRUSTED_PROXIES:-100.64.0.0/10,10.21.0.0/16,127.0.0.1}
+      OPENTODO_OIDC_ISSUER: ${OPENTODO_OIDC_ISSUER:-}
+      OPENTODO_OIDC_CLIENT_ID: ${OPENTODO_OIDC_CLIENT_ID:-}
+      OPENTODO_OIDC_CLIENT_SECRET: ${OPENTODO_OIDC_CLIENT_SECRET:-}
+      OPENTODO_OIDC_DISPLAY_NAME: ${OPENTODO_OIDC_DISPLAY_NAME:-Pocket ID}
+      OPENTODO_OIDC_SSO_ONLY: ${OPENTODO_OIDC_SSO_ONLY:-false}
+      TZ: ${TZ:-Australia/Perth}
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - opentodo
+          - haru-opentodo_server_1
+    healthcheck:
+      test: ["CMD", "/opentodo", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true

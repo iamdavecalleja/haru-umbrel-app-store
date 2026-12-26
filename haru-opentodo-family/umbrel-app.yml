@@ -1,0 +1,35 @@
+manifestVersion: 1.1
+id: haru-opentodo-family
+category: productivity
+name: OpenTodo Family
+version: "0.8.0"
+tagline: Companion household UI for OpenTodo chores and groceries
+description: >-
+  OpenTodo Family is a lightweight companion household frontend backed by an
+  existing OpenTodo server for shared chores, grocery lists, and family walls.
+
+
+  Features:
+
+  - Shared rotating family chores and household task boards.
+
+  - Grocery list view sorted by aisle backed directly by OpenTodo.
+
+  - Stateless companion UI with no separate database required.
+developer: OpenTodoApp
+website: https://open-todo.app
+dependencies: []
+repo: https://github.com/OpenTodoApp/OpenTodoFamily
+support: https://github.com/OpenTodoApp/OpenTodoFamily/issues
+port: 3262
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/OpenTodoApp/OpenTodoFamily/main/web/public/icon-512.png
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial Haru App Store package for OpenTodo Family v0.8.0 on umbrelOS.
