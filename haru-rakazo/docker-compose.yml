@@ -82,7 +82,7 @@ services:
         done
 
   computer:
-    image: ghcr.io/elie222/rakazo/computer:edge@sha256:fa96e9d45fc287f15e02aeaceac5f124c07968ae8171fd7218ec3b322a846c07
+    image: ghcr.io/elie222/rakazo/computer:edge@sha256:fe8a6aa32662f057021b00050966525b5e3e10f205a568a5ac6fe1d15251577a
     command: ["true"]
     network_mode: none
     restart: "no"
