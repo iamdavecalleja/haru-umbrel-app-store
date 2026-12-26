@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-opentodo
 category: productivity
 name: OpenTodo
-version: "1.29.0"
+version: "1.29.0-1"
 tagline: Privacy-first, offline-first task manager with CalDAV sync
 description: >-
   OpenTodo is a lightweight, self-hosted task manager built as a single Go
@@ -32,4 +32,5 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial Haru App Store package for OpenTodo v1.29.0 on umbrelOS.
+  Add one-shot init-perms container to chown /data to 65532:65532 so the
+  nonroot distroless OpenTodo process can write to Umbrel bind mounts.

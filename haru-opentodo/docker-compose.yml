@@ -6,6 +6,13 @@ services:
       APP_HOST: haru-opentodo_server_1
       APP_PORT: 8080
 
+  init-perms:
+    image: busybox:1.37
+    command: ["sh", "-c", "chown -R 65532:65532 /data"]
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    restart: "no"
+
   server:
     image: ghcr.io/opentodoapp/opentodo:1.29.0@sha256:9babf04661cee6382b7836eff9ade470ca57e3852a4d17c028e450698d776420
     restart: unless-stopped
@@ -17,6 +24,9 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    depends_on:
+      init-perms:
+        condition: service_completed_successfully
     ports:
       - "3261:8080"
     volumes:

@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-opentodo-family
 category: productivity
 name: OpenTodo Family
-version: "0.8.0"
+version: "0.8.0-1"
 tagline: Companion household UI for OpenTodo chores and groceries
 description: >-
   OpenTodo Family is a lightweight companion household frontend backed by an
@@ -32,4 +32,5 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Initial Haru App Store package for OpenTodo Family v0.8.0 on umbrelOS.
+  Add one-shot init-perms container to chown /data to 65532:65532 so the
+  nonroot distroless OpenTodo Family process can write to Umbrel bind mounts.
