@@ -1,12 +1,28 @@
 version: "3.7"
 
 services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-recyclarr_app_1
+      APP_PORT: 7982
+
   app:
-    image: ghcr.io/recyclarr/recyclarr:8.7.3@sha256:9c6c74d52cfc6f740a5a3624aa83867e171bb70b90453ddb7a4048b8c80445f9
-    user: "0:0"
+    image: ghcr.io/recyclarr/recyclarr:9.2.0@sha256:943f593c32a28ef808a29e376adee475ec3fd17bfa85289285e3c5c18a4a1d9b
+    user: "1000:1000"
     restart: unless-stopped
     environment:
-      - TZ=UTC
-      - CRON_SCHEDULE=0 3 * * *
+      - TZ=Australia/Perth
+      - RECYCLARR_API_KEY=${APP_RECYCLARR_API_KEY}
     volumes:
       - ${APP_DATA_DIR}/data/config:/config
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - recyclarr
+          - haru-recyclarr_app_1
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true
