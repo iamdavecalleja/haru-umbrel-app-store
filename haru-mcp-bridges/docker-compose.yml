@@ -1,0 +1,60 @@
+version: "3.7"
+
+services:
+  yuvomi:
+    image: python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    user: "1000:1000"
+    network_mode: host
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      - TZ=Australia/Perth
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - HOST=0.0.0.0
+      - PORT=8188
+    volumes:
+      - ${APP_DATA_DIR}/data/yuvomi:/app:ro
+    command:
+      - sh
+      - -c
+      - |
+        if [ ! -f /app/server.py ]; then
+          echo "Waiting for /app/server.py to be staged..."
+          exec sleep infinity
+        fi
+        if [ -f /app/.env ]; then
+          set -a
+          . /app/.env
+          set +a
+        fi
+        exec python3 /app/server.py
+
+  rakazo:
+    image: python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    user: "1000:1000"
+    network_mode: host
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      - TZ=Australia/Perth
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - HOST=0.0.0.0
+      - PORT=8189
+    volumes:
+      - ${APP_DATA_DIR}/data/rakazo:/app:ro
+    command:
+      - sh
+      - -c
+      - |
+        if [ ! -f /app/server.py ]; then
+          echo "Waiting for /app/server.py to be staged..."
+          exec sleep infinity
+        fi
+        if [ -f /app/.env ]; then
+          set -a
+          . /app/.env
+          set +a
+        fi
+        exec python3 /app/server.py

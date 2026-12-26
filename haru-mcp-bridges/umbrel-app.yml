@@ -1,0 +1,28 @@
+manifestVersion: 1.1
+id: haru-mcp-bridges
+category: automation
+name: MCP Bridges
+version: "1.0.0"
+tagline: Persistent Yuvomi and Rakazo MCP bridge servers for Bifrost
+description: >-
+  Runs the curated Yuvomi household MCP server (:8188) and Rakazo workspace MCP server (:8189) as always-on Docker containers managed by umbrelOS, replacing host systemd user services so they survive OS upgrades without requiring loginctl linger.
+
+
+  Both services run pure Python on python:3.13-slim with network_mode: host, preserving direct access for Bifrost (http://host.docker.internal:8188/mcp and :8189/mcp) and local Postgres/API endpoints.
+developer: Haru Homelab
+website: https://github.com/iamdavecalleja/haru-umbrel-app-store
+dependencies: []
+repo: https://github.com/iamdavecalleja/haru-umbrel-app-store
+support: https://github.com/iamdavecalleja/haru-umbrel-app-store/issues
+port: 8188
+gallery: []
+path: "/healthz"
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/iamdavecalleja/haru-umbrel-app-store/main/haru-mcp-bridges/images/icon.svg
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial release packaging yuvomi-mcp (:8188) and rakazo-mcp (:8189) as persistent Umbrel containers on python:3.13-slim.
