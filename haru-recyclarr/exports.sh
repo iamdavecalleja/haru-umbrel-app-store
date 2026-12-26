@@ -36,10 +36,8 @@ if [ ! -f "${SETTINGS_FILE}" ]; then
 server:
   port: 7982
   bind_address: 0.0.0.0
-
-schedule:
-  enabled: true
-  cron: "0 3 * * *"
+  schedule:
+    cron: "0 3 * * *"
 EOF
 fi
 

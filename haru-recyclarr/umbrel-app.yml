@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-recyclarr
 category: media
 name: Recyclarr
-version: "9.2.0-1"
+version: "9.2.0-2"
 tagline: Sync TRaSH Guides to Sonarr and Radarr
 description: >-
   Recyclarr is a persistent server with a Web UI and HTTP API that automatically synchronizes recommended configurations from the TRaSH Guides into your Sonarr and Radarr instances.
