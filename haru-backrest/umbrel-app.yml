@@ -1,0 +1,30 @@
+manifestVersion: 1.1
+id: haru-backrest
+category: files
+name: Backrest
+version: "1.15.1-1"
+tagline: Encrypted restic backup scheduler and Web UI
+description: >-
+  Backrest is a lightweight web UI and orchestrator around restic for
+  client-side encrypted, deduplicated backups to S3-compatible storage
+  (Cloudflare R2, Hetzner Object Storage) and local NAS shares.
+
+
+  Includes a daily Python SQLite backup sidecar that snapshots live app
+  databases cleanly into /staging/sqlite before each restic snapshot.
+developer: garethgeorge
+website: https://garethgeorge.github.io/backrest/
+dependencies: []
+repo: https://github.com/garethgeorge/backrest
+support: https://github.com/garethgeorge/backrest/issues
+port: 3263
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/backrest.png
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial Haru App Store release of Backrest v1.15.1 with an automated
+  read-only app-data mount and SQLite .backup() staging sidecar.

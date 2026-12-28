@@ -1,0 +1,92 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-backrest_backrest_1
+      APP_PORT: 9898
+      PROXY_AUTH_ADD: "false"
+
+  backrest:
+    image: garethgeorge/backrest:v1.15.1@sha256:6336dc6ec7d0daf4a2256235b1191e548d2d4d93bbd038e92fbb912822a37e5d
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "3263:9898"
+    environment:
+      BACKREST_DATA: /data
+      BACKREST_CONFIG: /config/config.json
+      XDG_CACHE_HOME: /cache
+      TMPDIR: /tmp
+      TZ: ${TZ:-Australia/Perth}
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/config:/config
+      - ${APP_DATA_DIR}/cache:/cache
+      - ${APP_DATA_DIR}/staging:/staging
+      - ${UMBREL_ROOT}/app-data:/userdata/app-data:ro
+
+  db-dumper:
+    image: python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      TZ: ${TZ:-Australia/Perth}
+    volumes:
+      - ${UMBREL_ROOT}/app-data:/userdata/app-data:ro
+      - ${APP_DATA_DIR}/staging:/staging
+    command:
+      - python3
+      - -c
+      - |
+        import os, sqlite3, time, datetime
+
+        APP_DATA = "/userdata/app-data"
+        OUT_ROOT = "/staging/sqlite"
+        SKIP_DIRS = {"ollama", "duplicati", "haru-pocket-id", "haru-backrest", "Cache", "cache", "Logs", "logs", "Crash Reports", "MediaCover", "pgdata", ".git", "node_modules"}
+        EXTS = (".db", ".sqlite", ".sqlite3")
+
+        def run_dumps():
+            os.makedirs(OUT_ROOT, exist_ok=True)
+            ok = err = 0
+            for root, dirs, files in os.walk(APP_DATA):
+                dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+                for fn in files:
+                    if not fn.lower().endswith(EXTS):
+                        continue
+                    src = os.path.join(root, fn)
+                    rel = os.path.relpath(src, APP_DATA)
+                    dst = os.path.join(OUT_ROOT, rel)
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    tmp = dst + ".tmp"
+                    try:
+                        sc = sqlite3.connect(f"file:{src}?mode=ro&immutable=1", uri=True, timeout=10)
+                        try:
+                            # Validate it is actually a SQLite DB
+                            sc.execute("SELECT name FROM sqlite_master LIMIT 1").fetchall()
+                        except Exception:
+                            sc.close()
+                            continue
+                        sc.close()
+                        sc = sqlite3.connect(f"file:{src}?mode=ro", uri=True, timeout=15)
+                        dc = sqlite3.connect(tmp)
+                        sc.backup(dc)
+                        dc.close()
+                        sc.close()
+                        os.replace(tmp, dst)
+                        ok += 1
+                    except Exception as e:
+                        if os.path.exists(tmp):
+                            os.remove(tmp)
+                        err += 1
+                        print(f"[db-dumper] WARN {rel}: {e}", flush=True)
+            print(f"[db-dumper] {datetime.datetime.now().isoformat()} ok={ok} err={err}", flush=True)
+
+        run_dumps()
+        last_day = datetime.date.today()
+        while True:
+            now = datetime.datetime.now()
+            if now.date() != last_day and now.hour == 3 and now.minute >= 10:
+                run_dumps()
+                last_day = now.date()
+            time.sleep(60)
