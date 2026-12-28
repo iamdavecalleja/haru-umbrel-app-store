@@ -15,7 +15,7 @@ services:
       - /home/umbrel/umbrel/app-data/haru-bifrost/data:/home/umbrel/umbrel/app-data/haru-bifrost/data
 
   web:
-    image: ghcr.io/sirkirby/unifi-network-mcp:latest@sha256:d5a113c1b59068f8eea0bf78a63902c9e2f93e3a865d218ad65e164d01cb83b2
+    image: ghcr.io/sirkirby/unifi-network-mcp:latest@sha256:d047bf79b977a4289f48bd22eebd8e3d3f1d243e65adcef0fc06adfa6c96b5a9
     restart: unless-stopped
     depends_on:
       data-init:

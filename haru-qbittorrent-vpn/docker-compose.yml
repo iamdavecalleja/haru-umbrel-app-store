@@ -7,7 +7,7 @@ services:
       APP_PORT: 8080
 
   vpn:
-    image: qmcgaw/gluetun:v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
+    image: qmcgaw/gluetun:v3.41.4@sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
@@ -41,7 +41,7 @@ services:
       retries: 5
 
   qbittorrent:
-    image: ghcr.io/hotio/qbittorrent:release-5.3.1@sha256:6335aa808adb21bbceb4fe88984420d647274aee02c3fac26e0391c28fe84c4c
+    image: ghcr.io/hotio/qbittorrent:release-5.3.1@sha256:c77120ce9b803dd47fd43a4434a7aaf2756cbd222c923a23f27070551fddecae
     restart: unless-stopped
     network_mode: "service:vpn"
     depends_on:

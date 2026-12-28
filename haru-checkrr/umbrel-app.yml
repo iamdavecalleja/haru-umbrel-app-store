@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-checkrr
 category: media
 name: Checkrr
-version: "3.6.1-1"
+version: "3.7.0-1"
 tagline: Automated media file integrity checker for Sonarr and Radarr
 description: >-
   Checkrr scans your media library using ffprobe, mimetypes, and magic numbers
@@ -28,4 +28,4 @@ storage:
 submitter: Dave Calleja
 submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
 releaseNotes: >-
-  Pinned container image digest(s) (3.6.1-1). See upstream release notes at https://github.com/aetaric/checkrr/releases.
+  Update checkrr to v3.7.0.
