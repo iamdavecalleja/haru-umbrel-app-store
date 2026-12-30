@@ -1,0 +1,25 @@
+manifestVersion: 1.1
+id: haru-beszel-agent
+category: automation
+name: Beszel Agent
+version: "0.1.0"
+tagline: Lightweight host and Docker resource telemetry agent for Beszel Hub
+description: >-
+  Runs henrygd/beszel-agent with network_mode: host and read-only /var/run/docker.sock access to report CPU, RAM, swap, disk, and per-container resource metrics to the Tailscale-only Beszel Hub on homelab-control.
+developer: Haru Homelab
+website: https://beszel.dev
+dependencies: []
+repo: https://github.com/henrygd/beszel
+support: https://github.com/iamdavecalleja/haru-umbrel-app-store/issues
+port: 45876
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/iamdavecalleja/haru-umbrel-app-store/main/haru-beszel-agent/images/icon.svg
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial release packaging beszel-agent for Tailscale-only host and container monitoring.
