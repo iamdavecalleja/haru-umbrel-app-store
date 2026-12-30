@@ -2,7 +2,7 @@ version: "3.7"
 
 services:
   agent:
-    image: henrygd/beszel-agent:latest
+    image: henrygd/beszel-agent:latest@sha256:9f53c40dc1582e70e756a116b05de91a2fea0e0d418c79795230bb2e047af2f7
     network_mode: host
     restart: unless-stopped
     mem_limit: 64m
