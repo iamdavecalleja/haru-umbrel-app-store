@@ -44,7 +44,7 @@ services:
       timeout: 10s
 
   mariadb:
-    image: lscr.io/linuxserver/mariadb:11.4.8
+    image: lscr.io/linuxserver/mariadb:11.8.10@sha256:47ccee764b4749c5071013575333f5a24c50b0aba678179b3fd30637cbcce7ee
     restart: unless-stopped
     environment:
       PUID: "1000"
