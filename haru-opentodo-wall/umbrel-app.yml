@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: haru-opentodo-wall
+category: productivity
+name: OpenTodo Wall
+version: "0.1.0"
+tagline: Visual infinite-canvas boards for notes, links, images, and tasks
+description: >-
+  OpenTodo Wall is a self-hosted infinite-canvas visual board app from the
+  OpenTodo family for pictures, notes, links, colours, drawings, and tasks
+  with nested walls, version history, and shareable links.
+
+
+  Features:
+
+  - Nested infinite-canvas boards with colour-sorting, tables, and history playback.
+
+  - Guest sharing by link for viewing, commenting, or editing without an account.
+
+  - Native integration with OpenTodo tasks and OpenTodo Read highlights.
+
+  - Built-in Streamable HTTP /mcp server (10 tools) for AI agents.
+developer: OpenTodoApp
+website: https://wall.open-todo.app
+dependencies: []
+repo: https://github.com/OpenTodoApp/OpenTodoWall
+support: https://github.com/OpenTodoApp/OpenTodoWall/issues
+port: 3265
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/OpenTodoApp/OpenTodoWall/main/docs/images/logo.svg
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial Calleja Homelab Umbrel package for OpenTodo Wall 0.1.0 with
+  nonroot read-only container hardening and init-perms sidecar.

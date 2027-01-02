@@ -1,0 +1,58 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: haru-opentodo-wall_server_1
+      APP_PORT: 8080
+
+  init-perms:
+    image: busybox:1.38@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
+    command: ["sh", "-c", "chown -R 65532:65532 /data"]
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    restart: "no"
+
+  server:
+    image: ghcr.io/opentodoapp/opentodowall:0.1.0
+    restart: unless-stopped
+    mem_limit: 256m
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      init-perms:
+        condition: service_completed_successfully
+    ports:
+      - "3265:8080"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    env_file:
+      - path: ${APP_DATA_DIR}/data/secrets.env
+        required: false
+    environment:
+      OTW_PUBLIC_URL: ${OTW_PUBLIC_URL:-https://wall.calleja.app}
+      OTW_ALLOW_PRIVATE: ${OTW_ALLOW_PRIVATE:-true}
+      OTW_BACKUPS: ${OTW_BACKUPS:-7}
+      TZ: ${TZ:-Australia/Perth}
+    networks:
+      default:
+      umbrel_main_network:
+        aliases:
+          - opentodo-wall
+          - haru-opentodo-wall_server_1
+    healthcheck:
+      test: ["CMD", "/opentodowall", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+networks:
+  umbrel_main_network:
+    name: umbrel_main_network
+    external: true

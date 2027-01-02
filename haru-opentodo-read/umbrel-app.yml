@@ -1,0 +1,39 @@
+manifestVersion: 1.1
+id: haru-opentodo-read
+category: productivity
+name: OpenTodo Read
+version: "0.13.0"
+tagline: Self-hosted RSS, newsletter, and podcast reader with AI curation
+description: >-
+  OpenTodo Read is a self-hosted feed, blog, newsletter, and podcast reader
+  from the OpenTodo family with built-in multilingual semantic search, daily
+  curation, highlights, and native MCP support.
+
+
+  Features:
+
+  - RSS, Atom, JSON Feed, newsletters, YouTube, and podcasts with OPML import/export.
+
+  - Built-in multilingual semantic search and permanent memory for saved items.
+
+  - Optional OpenTodo integration to turn deferred articles into tasks.
+
+  - Native Streamable HTTP /mcp server and Pocket ID OIDC support.
+developer: OpenTodoApp
+website: https://read.open-todo.app
+dependencies: []
+repo: https://github.com/OpenTodoApp/OpenTodoRead
+support: https://github.com/OpenTodoApp/OpenTodoRead/issues
+port: 3264
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/OpenTodoApp/OpenTodoRead/main/web/public/icon.svg
+storage:
+  dataRoot: data
+submitter: Dave Calleja
+submission: https://github.com/iamdavecalleja/haru-umbrel-app-store
+releaseNotes: >-
+  Initial Calleja Homelab Umbrel package for OpenTodo Read 0.13.0 with
+  nonroot read-only container hardening, init-perms sidecar, and Pocket ID OIDC.
