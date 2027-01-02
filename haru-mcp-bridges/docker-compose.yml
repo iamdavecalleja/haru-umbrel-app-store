@@ -2,7 +2,7 @@ version: "3.7"
 
 services:
   yuvomi:
-    image: python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    image: python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
     user: "1000:1000"
     network_mode: host
     restart: unless-stopped
@@ -31,7 +31,7 @@ services:
         exec python3 /app/server.py
 
   rakazo:
-    image: python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    image: python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
     user: "1000:1000"
     network_mode: host
     restart: unless-stopped
@@ -60,7 +60,7 @@ services:
         exec python3 /app/server.py
 
   papra:
-    image: python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    image: python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
     user: "1000:1000"
     network_mode: host
     restart: unless-stopped
