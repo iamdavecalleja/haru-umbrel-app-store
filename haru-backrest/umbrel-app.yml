@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-backrest
 category: files
 name: Backrest
-version: "1.15.1-1"
+version: "1.15.1-2"
 tagline: Encrypted restic backup scheduler and Web UI
 description: >-
   Backrest is a lightweight web UI and orchestrator around restic for

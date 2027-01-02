@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-mcp-bridges
 category: automation
 name: MCP Bridges
-version: "1.1.0"
+version: "1.1.0-1"
 tagline: Persistent Yuvomi, Rakazo, and Papra MCP bridge servers for Bifrost
 description: >-
   Runs the curated Yuvomi household MCP server (:8188), Rakazo workspace MCP server (:8189), and Papra DMS MCP server (:8190) as always-on Docker containers managed by umbrelOS, replacing host systemd user services so they survive OS upgrades without requiring loginctl linger.

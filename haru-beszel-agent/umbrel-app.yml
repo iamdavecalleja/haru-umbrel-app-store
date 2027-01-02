@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: haru-beszel-agent
 category: automation
 name: Beszel Agent
-version: "0.1.1"
+version: "0.1.1-1"
 tagline: Lightweight host and Docker resource telemetry agent for Beszel Hub
 description: >-
   Runs henrygd/beszel-agent with network_mode: host and read-only /var/run/docker.sock access to report CPU, RAM, swap, disk, and per-container resource metrics to the Tailscale-only Beszel Hub on homelab-control.
